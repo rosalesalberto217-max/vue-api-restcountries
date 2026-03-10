@@ -1,0 +1,26 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main] # Se activa cuando subes cambios a tu rama principal
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
+
+      - name: Install and Build 🔧
+        run: |
+          npm install
+          npm run build
+
+      - name: Deploy 🚀
+        uses: jamesives/github-pages-deploy-action@v4
+        with:
+          folder: dist # La carpeta que acabas de crear
+          branch: gh-pages # GitHub creará esta rama automáticamente para el sitio
